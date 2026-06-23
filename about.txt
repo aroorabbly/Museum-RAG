@@ -1,0 +1,148 @@
+AI Museum Guide using Retrieval-Augmented Generation (RAG)
+
+## Project Overview
+
+The AI Museum Guide is an intelligent visitor assistance system designed to provide interactive, context-aware information about museum artifacts. The system allows visitors to ask questions in natural language and receive accurate, artifact-specific responses generated using Retrieval-Augmented Generation (RAG).
+
+Unlike traditional chatbots that rely only on the knowledge stored inside a Large Language Model (LLM), this system retrieves relevant information from a curated museum knowledge base before generating a response. This ensures that answers remain accurate, explainable, and focused on the museum's artifacts.
+
+## Problem Statement
+
+Museum visitors often require detailed information about artifacts beyond what is displayed on physical information boards. Traditional static descriptions cannot answer personalized questions or adapt to visitor interests.
+
+The AI Museum Guide addresses this problem by:
+
+* Providing conversational interaction.
+* Answering visitor questions in real time.
+* Retrieving information from museum-specific artifact data.
+* Generating context-aware and accurate explanations.
+* Supporting future multilingual and personalized experiences.
+
+## System Architecture
+
+The project follows a Retrieval-Augmented Generation (RAG) architecture consisting of two major pipelines:
+
+1. Ingestion Pipeline
+2. Retrieval Pipeline
+
+## Ingestion Pipeline
+
+1. Artifact information is stored as text files.
+2. Documents are divided into meaningful sections using semantic section-based chunking.
+3. Each chunk is assigned metadata such as:
+
+   * Artifact Name
+   * Chunk ID
+4. Chunks are converted into vector embeddings using Google's Gemini Embedding Model.
+5. The generated vectors are stored inside ChromaDB.
+
+## Retrieval Pipeline
+
+1. Visitor selects or scans an artifact.
+2. The system identifies the artifact context.
+3. User question is converted into an embedding.
+4. ChromaDB performs semantic similarity search.
+5. Only chunks related to the selected artifact are retrieved using metadata filtering.
+6. Retrieved context is combined with the visitor question.
+7. Gemini 2.5 Flash generates the final response.
+
+## Technology Stack
+
+Programming Language:
+
+* Python
+
+Large Language Model:
+
+* Gemini 2.5 Flash
+
+Embedding Model:
+
+* Gemini Embedding 2
+
+Vector Database:
+
+* ChromaDB
+
+Frameworks and Libraries:
+
+* LangChain
+* Google GenAI SDK
+* python-dotenv
+
+Retrieval Strategy:
+
+* Semantic Similarity Search
+
+Chunking Strategy:
+
+* Section-Based Semantic Chunking
+
+## Database Structure
+
+Artifact data is stored in text files.
+
+Example:
+
+* nataraja.txt
+* nandi.txt
+* golden_dagger.txt
+* gun.txt
+* charminar.txt
+
+Each file contains:
+
+* Historical information
+* Cultural significance
+* Physical description
+* Interesting facts
+* Frequently Asked Questions
+
+## Current Artifacts
+
+1. Nataraja Sculpture
+2. Rock Nandi
+3. Golden Dagger
+4. Historical Gun
+5. Charminar Heritage Monument
+
+## Future Enhancements
+
+* NFC-based artifact identification
+* Voice interaction
+* Multilingual support
+* Visitor preference tracking
+* Personalized recommendations
+* Artifact tampering detection integration
+* Cloud deployment
+* Mobile application support
+
+## Project Benefits
+
+* Enhances visitor engagement.
+* Provides interactive learning experiences.
+* Reduces dependency on human guides.
+* Delivers accurate artifact-specific information.
+* Scalable for large museum collections.
+
+## Current Development Status
+
+Completed:
+
+* Artifact data preparation
+* Semantic chunk creation
+* Embedding generation
+* ChromaDB integration
+* Retrieval-Augmented Generation pipeline
+
+In Progress:
+
+* Metadata-filtered retrieval
+* Artifact-specific querying
+* Conversation memory
+
+Developer:
+Rahul
+
+Project Type:
+AI + RAG + Cultural Heritage Technology
